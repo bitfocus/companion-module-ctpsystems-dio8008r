@@ -1,9 +1,11 @@
 {
+	"$schema": "../node_modules/@companion-module/base/assets/manifest.schema.json",
+	"type": "connection",
 	"id": "ctpsystems-dio8008r",
 	"name": "ctpsystems-dio8008r",
-	"shortname": "DIO8008R",
-	"description": "The DIO8008R is a Dante enabled control unit for switching audio sources/destinations.",
-	"version": "2.0.0",
+	"shortname": "dio8008r",
+	"description": "Controls the CTP Systems DIO8008R Dante audio interface",
+	"version": "0.0.0",
 	"license": "MIT",
 	"repository": "git+https://github.com/bitfocus/companion-module-ctpsystems-dio8008r.git",
 	"bugs": "https://github.com/bitfocus/companion-module-ctpsystems-dio8008r/issues",
@@ -12,23 +14,14 @@
 			"name": "Peter Daniel"
 		}
 	],
-	"legacyIds": [],
 	"runtime": {
-		"type": "node18",
+		"type": "node26",
 		"api": "nodejs-ipc",
 		"apiVersion": "0.0.0",
-		"entrypoint": "../index.js"
+		"entrypoint": "../src/main.js"
 	},
+	"legacyIds": [],
 	"manufacturer": "CTP Systems",
-	"products": [
-		"DIO8008R",
-		"DIO8008RX"
-	],
-	"keywords": [
-		"Dante",
-		"Audio",
-		"Router",
-		"Matrix",
-		"Switcher"
-	]
+	"products": ["DIO8008R"],
+	"keywords": ["Audio", "Dante", "Matrix"]
 }
