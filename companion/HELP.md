@@ -1,37 +1,25 @@
-# CTP Systems DIO8008R/RX
+# CTP Systems DIO8008R and DIO8008RX
 
-This module will control the DIO8008R and DIO8008RX Dante enabled audio routers. There are 16 Dante inputs/outputs and 8 Analogue inputs/outputs. 
-
-For more information on the product please visit these pages:
-
-- [CTP Systems DIO product page](https://www.ctpsystems.co.uk/dante_interfaces.html)
-- [Remote interface reference manual](https://www.ctpsystems.co.uk/pinouts/DIO8008R%20manual.pdf)
+Controls the DIO8008R and DIO8008RX Dante audio routers, with 16 Dante and 8 analogue inputs and outputs. The [manual](https://www.ctpsystems.co.uk/pinouts/DIO8008R%20manual.pdf) describes the device.
 
 ## Configuration
-Enter the IP address of the control port of the CTP DIO device. The port can be changed from the default 10001 but it is unlikely that this is necessary.
+
+- **Address**: the IP address or hostname of the control port. This is not the Dante port.
+- **Port**: 10001 by default. It is normally fixed.
 
 ## Actions
-- **Connect** a source (input) to a destination (output)
-- **Disconnect** a source (input) from a destination (output)
-- **Adjust input/output level** the audio input/output gain can be adjusted from -12 to +12 with 0 being unity gain
-- **Status** display the current route table and audio level adjustments in the debug log
-- **Change label** allows the user to change the label for a source or destination as used in Companion. Note that when the action is executed the previous label is deleted. When Companion is restarted all labels return to defaults.
-- **Reset** provides the ability to reset the routing or the audio levels back to default
 
-## Version History
+- **Connect** and **Disconnect** a source and a destination.
+- **Set destination lock**: stops this connection from changing the routing of a destination. Other controllers can still change it.
+- **Adjust input level** and **Adjust output level**: from -12 to +12 dB.
+- **Change source label** and **Change destination label**: the names that are shown in Companion.
+- **Write the routing and levels to the log**
+- **Reset**: switches all routing off, or sets all levels to zero.
 
-### Version 1.0.0
-- First Release
+Labels and locks are kept in Companion only, and return to their defaults when the connection restarts.
 
-### Version 1.0.1
-- Added ability to change source and destination labels
+## Variables
 
-### Version 1.0.2
-- Maintenance
-
-### Version 1.0.3
-- Maintenance
-
-### Version 2.0.0
-- Rewrite for Companion v3
-- Remove lock functions
+- `label_source_A1` to `label_source_A8` and `label_source_D1` to `label_source_D16`
+- `label_dest_A1` to `label_dest_A8` and `label_dest_D1` to `label_dest_D16`
+- `lock_state_A1` to `lock_state_A8` and `lock_state_D1` to `lock_state_D16`: 1 when the destination is locked.
